@@ -4,6 +4,7 @@ A lightweight local UI for asking questions about documents while running the la
 
 ## Architecture
 
+```text
 Browser
   -> Streamlit app on your laptop
   -> PDF/DOCX/TXT/MD text extraction on CPU
@@ -12,8 +13,9 @@ Browser
   -> Hugging Face Inference Providers
   -> `openai/gpt-oss-120b`
   -> answer returned to the Streamlit UI
+```
 
-The 120B model is NOT downloaded to your laptop.
+The model runs remotely; it is not downloaded to your computer.
 
 ## 1. Create a virtual environment
 
@@ -85,9 +87,9 @@ The `:fastest` suffix lets Hugging Face route the model to an available fast pro
 
 You can change the model in the sidebar.
 
-## What happens to your document?
+## Document privacy
 
-The full document is parsed locally. The app performs retrieval locally and sends only the selected relevant chunks, the question, and a short conversation history to the hosted model.
+The full document is parsed locally. Do not upload confidential documents unless you are authorized to send selected text to the inference provider. The app performs retrieval locally and sends only the selected relevant chunks, the question, and a short conversation history to the hosted model.
 
 This version intentionally uses TF-IDF retrieval so it does not need a local embedding model or GPU.
 
